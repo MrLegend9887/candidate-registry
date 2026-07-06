@@ -7,3 +7,8 @@ country = input("Enter the candidate's country: ")
 
 with open("candidates.txt", "a") as file:
     file.write(f"{name},{birth_date},{height},{weight},{blood_type},{country}\n")
+with open("candidates.txt", "r") as file:
+    candidates = file.readlines()
+    print("Current candidates in the registry:")
+    for candidate in candidates:
+        print(candidate.strip())
