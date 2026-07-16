@@ -1,0 +1,10 @@
+Neil Armstrong,05-08-1930,180,75,O+,USA
+Buzz Aldrin,20-01-1930,178,72,A+,USA
+Michael Collins,31-10-1930,180,78,B+,USA
+Yuri Gagarin,09-03-1934,157,69,O+,USSR
+Valentina Tereshkova,06-03-1937,170,68,A+,USSR
+Rakesh Sharma,13-01-1949,170,70,O+,India
+Kalpana Chawla,17-03-1962,165,54,B+,India
+Sunita Williams,19-09-1965,173,58,O+,USA
+Sally Ride,26-05-1951,165,57,A-,USA
+Chris Hadfield,29-08-1959,180,75,O-,Canada
