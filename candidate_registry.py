@@ -51,10 +51,11 @@ def search_candidate():
     return name, birth_date, height, weight, blood_type, country, search_name
 
 def update_candidate():
-    name, birth_date, height, weight, blood_type, country, search_name = search_candidate()
-    print("What You want to update?")
-    update_choice = input('''
-Enter your choice (1-7): 
+    search_name = search_candidate()[6]  # Get the search_name from the returned tuple
+    while True:
+        print("What You want to update?")
+        update_choice = input('''
+Enter your choice (1-6): 
 1. Name
 2. Birth Date
 3. Height
@@ -62,29 +63,31 @@ Enter your choice (1-7):
 5. Blood Type
 6. Country
 ''').lower()
-    if update_choice in update_choice_map:
-        new_value = input(f"Enter the new {update_choice_map[update_choice]}: ")
-        with open("candidates.txt", "r") as file:
-            candidates = file.readlines()
-        with open("candidates.txt", "w") as file:
-            for candidate in candidates:
-                name, birth_date, height, weight, blood_type, country = candidate.strip().split(",")
-                if name.lower() == search_name.lower():
-                    if update_choice == '1':
-                        name = new_value
-                    elif update_choice == '2':
-                        birth_date = new_value
-                    elif update_choice == '3':
-                        height = new_value
-                    elif update_choice == '4':
-                        weight = new_value
-                    elif update_choice == '5':
-                        blood_type = new_value
-                    elif update_choice == '6':
-                        country = new_value
-                file.write(f"{name},{birth_date},{height},{weight},{blood_type},{country}\n")
-    else:
-        print("Invalid choice. Please enter a number between 1 and 6.")
+        if update_choice in update_choice_map:
+            new_value = input(f"Enter the new {update_choice_map[update_choice]}: ")
+            with open("candidates.txt", "r") as file:
+                candidates = file.readlines()
+            with open("candidates.txt", "w") as file:
+                for candidate in candidates:
+                    name, birth_date, height, weight, blood_type, country = candidate.strip().split(",")
+                    if name.lower() == search_name.lower():
+                        if update_choice == '1':
+                            name = new_value
+                        elif update_choice == '2':
+                            birth_date = new_value
+                        elif update_choice == '3':
+                            height = new_value
+                        elif update_choice == '4':
+                            weight = new_value
+                        elif update_choice == '5':
+                            blood_type = new_value
+                        elif update_choice == '6':
+                            country = new_value
+                    file.write(f"{name},{birth_date},{height},{weight},{blood_type},{country}\n")
+                print(f"Candidate {search_name} updated successfully to {name},{birth_date},{height},{weight},{blood_type},{country}")
+            break
+        else:
+            print("Invalid choice. Please enter a number between 1 and 6.")
 
 
 
