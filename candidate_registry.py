@@ -89,7 +89,17 @@ Enter your choice (1-6):
         else:
             print("Invalid choice. Please enter a number between 1 and 6.")
 
-
+def delete_candidate():
+    search_name = search_candidate()[6]
+    with open("candidates.txt", "r") as file:
+                candidates = file.readlines()
+    with open("candidates.txt", "w") as file:
+        for candidate in candidates:
+            name = candidate.strip().split(",")[0]
+            if name.lower() == search_name.lower():
+                continue
+            file.write(candidate)  # Write this candidate to keep them
+    print(f"{search_name} deleted successfully.")
 
 while True:
     print(menu)
@@ -103,7 +113,7 @@ while True:
     elif user_choice == '4':
         update_candidate()
     elif user_choice == '5':
-        print("Delete Candidate functionality is not implemented yet.")
+        delete_candidate()
     elif user_choice == '6':
         print("Exiting the program. Goodbye!")
         break
